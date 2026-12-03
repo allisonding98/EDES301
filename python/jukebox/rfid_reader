@@ -1,0 +1,48 @@
+"""
+"""
+===============================================================================
+FileName:       rfid_reader.py
+Description:    Hardware driver class for RC522 RFID reader over SPI.
+Author:         Allison Ding
+License:        MIT License
+===============================================================================
+"""
+
+class RFIDReader:
+    """RC522 RFID Card Reader Interface"""
+    
+    def __init__(self, spi_bus=0, spi_dev=0, debug=True):
+        self.spi_bus = spi_bus
+        self.spi_dev = spi_dev
+        self.debug = debug
+        self.spi = None
+        self._setup()
+
+    def _setup(self):
+        """Initialize SPI interface or mock mode."""
+        if self.debug:
+            print(f"[RFIDReader] Initialized in Mock Mode (Bus: {self.spi_bus}, Dev: {self.spi_dev})")
+        else:
+            import spidev
+            self.spi = spidev.SpiDev()
+            self.spi.open(self.spi_bus, self.spi_dev)
+            self.spi.max_speed_hz = 1000000
+
+    def read_uid(self):
+        """Read and return card UID string."""
+        if self.debug:
+            import random, time
+            time.sleep(1.0)
+            mock_uids = ["A1B2C3D4", "E5F67890", "12345678"]
+            uid = random.choice(mock_uids)
+            print(f"[RFIDReader] Read Mock Card UID: {uid}")
+            return uid
+        else:
+            # Low-level RC522 SPI read sequence
+            return None
+
+    def cleanup(self):
+        """Safely close SPI bus."""
+        if self.spi:
+            self.spi.close()
+        print("[RFIDReader] Hardware cleaned up.")
