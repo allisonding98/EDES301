@@ -1,0 +1,46 @@
+"""
+===============================================================================
+FileName:       led_strip.py
+Description:    WS2812B addressable RGB LED strip hardware driver.
+Author:         Allison Ding
+License:        MIT License
+===============================================================================
+"""
+
+class LEDStrip:
+    """WS2812B LED Strip Controller"""
+
+    def __init__(self, num_leds=30, debug=True):
+        self.num_leds = num_leds
+        self.debug = debug
+        self.pixels = [(0, 0, 0)] * num_leds
+        self._setup()
+
+    def _setup(self):
+        """Initialize LED strip data pin."""
+        print(f"[LEDStrip] Initialized {self.num_leds} LEDs (Debug: {self.debug})")
+
+    def set_pixel(self, i, r, g, b):
+        """Set RGB color for an individual pixel index."""
+        if 0 <= i < self.num_leds:
+            self.pixels[i] = (r, g, b)
+
+    def fill(self, r, g, b):
+        """Fill entire strip with a single RGB color."""
+        self.pixels = [(r, g, b)] * self.num_leds
+
+    def show(self):
+        """Push pixel array buffer to physical hardware."""
+        if self.debug:
+            primary_color = self.pixels if self.pixels else (0, 0, 0)
+            print(f"[LEDStrip] Show Buffer -> Color RGB: {primary_color}")
+
+    def clear(self):
+        """Turn off all pixels."""
+        self.fill(0, 0, 0)
+        self.show()
+
+    def cleanup(self):
+        """Clear strip on exit."""
+        self.clear()
+        print("[LEDStrip] Cleaned up.")
