@@ -47,14 +47,12 @@ class JukeboxMain():
         self.light_show  = LIGHT.LightShow(self.strip, self.player)
 
         self._setup()
-    # End def
 
     def _setup(self):
         """ Setup the hardware components. """
         self.tag_map = helpers.load_tag_map(self.tag_map_path)
         self.strip.clear()
         self.light_show.start()
-    # End def
 
     def _handle_card(self, uid):
         """ A card is on the reader: queue its song if it is new and known """
@@ -81,7 +79,6 @@ class JukeboxMain():
                 print("BPM %.1f, %d beats" % (bpm, len(beats)))
         except Exception as err:
             print("Beat analysis failed for " + song + ": " + str(err))
-    # End def
 
     def _handle_knob(self):
         """ Map the knob to volume; only send when it moved enough """
@@ -89,7 +86,6 @@ class JukeboxMain():
         if helpers.volume_changed(pct, self.last_vol):
             self.player.set_volume(pct)
             self.last_vol = pct
-    # End def
 
     def _handle_button(self):
         """ Short press: pause / resume.  Hold 2 s: skip to the next song. """
@@ -101,7 +97,6 @@ class JukeboxMain():
                 self.player.skip()
         except Exception as err:
             print("Button action failed: " + str(err))
-    # End def
 
     def run(self):
         """ Execute the main program. """
@@ -110,7 +105,6 @@ class JukeboxMain():
             self._handle_knob()
             self._handle_button()
             time.sleep(LOOP_SLEEP_S)
-    # End def
 
     def cleanup(self):
         """ Cleanup the hardware components. """
@@ -119,8 +113,6 @@ class JukeboxMain():
         self.rfid.cleanup()
         self.strip.cleanup()
         self.button.cleanup()
-    # End def
-# End class
 
 if __name__ == '__main__':
     print("Program Start")
