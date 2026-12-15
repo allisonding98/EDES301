@@ -32,6 +32,7 @@ class MusicPlayer():
         self.client = MPDClient()
         self.client.timeout = 10
         self.client.connect(self.host, self.port)
+        self.client.clear()
         self._refresh(force=True)
     # End def
 

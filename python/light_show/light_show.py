@@ -20,7 +20,7 @@ class LightShow(threading.Thread):
     PALETTE   = [(255, 0, 80), (0, 160, 255), (160, 0, 255), (255, 140, 0)]
     FADE_S    = 0.25       # Seconds for a flash to fade out
     TICK_S    = 0.01       # Loop period
-    LATENCY_S = 0.0        # Tune: positive = lights fire earlier (to cover audio latency)
+    LATENCY_S = 0.12       # Tune: positive = lights fire earlier (to cover audio latency)
     MAX_LATE  = 0.2        # Skip beats that are already this far in the past
 
     def __init__(self, strip, player):
