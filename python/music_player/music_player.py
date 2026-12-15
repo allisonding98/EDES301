@@ -25,7 +25,6 @@ class MusicPlayer():
         self._file    = None
         self._t       = 0.0
         self._setup()
-    # End def
 
     def _setup(self):
         """ Connect to MPD """
@@ -34,7 +33,6 @@ class MusicPlayer():
         self.client.connect(self.host, self.port)
         self.client.clear()
         self._refresh(force=True)
-    # End def
 
     def _reconnect(self):
         try:
@@ -42,7 +40,6 @@ class MusicPlayer():
         except Exception:
             pass
         self.client.connect(self.host, self.port)
-    # End def
 
     def _refresh(self, force=False):
         """ Update cached state / position / current song """
@@ -61,7 +58,6 @@ class MusicPlayer():
             self._elapsed = float(status.get("elapsed", 0.0))
             self._file    = song.get("file")
             self._t       = time.monotonic()
-    # End def
 
     def queue_song(self, path):
         """ Add a song to the end of the queue; start playing if idle """
@@ -72,7 +68,6 @@ class MusicPlayer():
             with self.lock:
                 self.client.play()
             self._refresh(force=True)
-    # End def
 
     def toggle_pause(self):
         """ Pause if playing, resume if paused, start if stopped """
@@ -85,7 +80,6 @@ class MusicPlayer():
             else:
                 self.client.play()
         self._refresh(force=True)
-    # End def
 
     def skip(self):
         """ Skip to the next song in the queue (does nothing if nothing is playing) """
@@ -95,24 +89,20 @@ class MusicPlayer():
             except CommandError:
                 pass
         self._refresh(force=True)
-    # End def
 
     def set_volume(self, pct):
         """ Set volume 0-100 """
         with self.lock:
             self.client.setvol(max(0, min(int(pct), 100)))
-    # End def
 
     def is_playing(self):
         self._refresh()
         return self._state == "play"
-    # End def
 
     def get_current_song(self):
         """ Path of the song playing now (or None) """
         self._refresh()
         return self._file
-    # End def
 
     def get_position(self):
         """ Seconds into the current song (extrapolated between MPD polls) """
@@ -120,7 +110,6 @@ class MusicPlayer():
         if self._state == "play":
             return self._elapsed + (time.monotonic() - self._t)
         return self._elapsed
-    # End def
 
     def cleanup(self):
         """ Stop playback and disconnect """
