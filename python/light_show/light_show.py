@@ -31,13 +31,11 @@ class LightShow(threading.Thread):
         self._beats      = {}
         self._lock       = threading.Lock()
         self._stop_event = threading.Event()
-    # End def
 
     def set_track(self, song, beat_times):
         """ Register the beat times (seconds) for a song path """
         with self._lock:
             self._beats[song] = list(beat_times)
-    # End def
 
     def run(self):
         """ Thread body """
@@ -78,12 +76,10 @@ class LightShow(threading.Thread):
                     flash_t = None
 
             time.sleep(self.TICK_S)
-    # End def
 
     def stop(self):
         """ Ask the thread to finish """
         self._stop_event.set()
-    # End def
 
     def cleanup(self):
         """ Stop the thread and turn the LEDs off """
