@@ -8,4 +8,4 @@ PYDIR="$(dirname "$DIR")"
 cd "$DIR"
 ./configure_pins.sh
 
-PYTHONPATH="$PYDIR/potentiometer:$PYDIR/rfid_reader:$PYDIR/music_player:$PYDIR/beat_analyzer:$PYDIR/led_strip:$PYDIR/light_show" python3 jukebox.py
+PYTHONPATH="$PYDIR/potentiometer:$PYDIR/push_button:$PYDIR/rfid_reader:$PYDIR/music_player:$PYDIR/beat_analyzer:$PYDIR/led_strip:$PYDIR/light_show" python3 jukebox.py

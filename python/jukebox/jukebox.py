@@ -4,13 +4,14 @@
 # Author:  Allison Ding
 # License: MIT (change if your course requires something else)
 # --------------------------------------------------------------------------
-# Main program: RFID card -> queue song; knob -> volume; thread -> beat-synced lights
+# Main program: RFID card -> queue song; button -> pause/skip; knob -> volume; thread -> beat-synced lights
 # --------------------------------------------------------------------------
 import os
 import time
 
 import helpers
 import potentiometer as POT
+import push_button   as BUTTON
 import rfid_reader   as RFID
 import music_player  as PLAYER
 import beat_analyzer as ANALYZER
@@ -37,10 +38,12 @@ class JukeboxMain():
         self.absent_count = 0
 
         self.pot         = POT.Potentiometer("P1_19")
-        self.rfid        = RFID.RFIDReader(spi_bus=1, spi_dev=0)
+        self.button      = BUTTON.PushButton("P2_2")
+        self.press       = helpers.PressClassifier()
+        self.rfid        = RFID.RFIDReader(spi_bus=1, spi_dev=1)
         self.player      = PLAYER.MusicPlayer()
         self.analyzer    = ANALYZER.BeatAnalyzer(music_dir, BEAT_CACHE_PATH)
-        self.strip       = LED.LEDStrip(NUM_LEDS, spi_bus=2, spi_dev=0)
+        self.strip       = LED.LEDStrip(NUM_LEDS, spi_bus=0, spi_dev=0)
         self.light_show  = LIGHT.LightShow(self.strip, self.player)
 
         self._setup()
@@ -88,11 +91,24 @@ class JukeboxMain():
             self.last_vol = pct
     # End def
 
+    def _handle_button(self):
+        """ Short press: pause / resume.  Hold 2 s: skip to the next song. """
+        event = self.press.update(self.button.is_pressed(), time.monotonic())
+        try:
+            if event == "short":
+                self.player.toggle_pause()
+            elif event == "long":
+                self.player.skip()
+        except Exception as err:
+            print("Button action failed: " + str(err))
+    # End def
+
     def run(self):
         """ Execute the main program. """
         while True:
             self._handle_card(self.rfid.read_uid())
             self._handle_knob()
+            self._handle_button()
             time.sleep(LOOP_SLEEP_S)
     # End def
 
@@ -102,6 +118,7 @@ class JukeboxMain():
         self.player.cleanup()
         self.rfid.cleanup()
         self.strip.cleanup()
+        self.button.cleanup()
     # End def
 # End class
 

@@ -13,6 +13,7 @@ import spidev
 COMMAND_REG, COM_IEN_REG, COM_IRQ_REG, ERROR_REG = 0x01, 0x02, 0x04, 0x06
 FIFO_DATA_REG, FIFO_LEVEL_REG, CONTROL_REG, BIT_FRAMING_REG = 0x09, 0x0A, 0x0C, 0x0D
 MODE_REG, TX_CONTROL_REG, TX_ASK_REG = 0x11, 0x14, 0x15
+VERSION_REG = 0x37
 T_MODE_REG, T_PRESCALER_REG, T_RELOAD_H_REG, T_RELOAD_L_REG = 0x2A, 0x2B, 0x2C, 0x2D
 
 # Commands
@@ -22,10 +23,10 @@ CMD_IDLE, CMD_TRANSCEIVE, CMD_SOFT_RESET = 0x00, 0x0C, 0x0F
 PICC_REQA, PICC_ANTICOLL_CL1 = 0x26, 0x93
 
 class RFIDReader():
-    """ RC522 RFID reader.  Wire RST to 3.3V.  Default: SPI0 (/dev/spidev1.0). """
+    """ RC522 RFID reader.  Wire RST to 3.3V.  Default: SPI1 (/dev/spidev1.1): MOSI P2_25, MISO P2_27, SCK P2_29, CS P2_31 """
     spi = None
 
-    def __init__(self, spi_bus=1, spi_dev=0, speed_hz=1000000):
+    def __init__(self, spi_bus=1, spi_dev=1, speed_hz=1000000):
         self.spi_bus  = spi_bus
         self.spi_dev  = spi_dev
         self.speed_hz = speed_hz
@@ -95,6 +96,13 @@ class RFIDReader():
             return None
         n = self._read(FIFO_LEVEL_REG) or 1
         return [self._read(FIFO_DATA_REG) for _ in range(n)]
+    # End def
+
+    def get_version(self):
+        """ Chip version register. 0x91 or 0x92 means the RC522 is wired and talking.
+            0x00 or 0xFF means no communication (check wiring / SPI pin setup).
+        """
+        return self._read(VERSION_REG)
     # End def
 
     def read_uid(self):

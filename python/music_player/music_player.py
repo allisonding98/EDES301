@@ -8,7 +8,7 @@
 # --------------------------------------------------------------------------
 import threading
 import time
-from mpd import MPDClient
+from mpd import MPDClient, CommandError
 
 STATUS_REFRESH_S = 0.25     # Re-ask MPD for status at most this often
 
@@ -71,6 +71,29 @@ class MusicPlayer():
             with self.lock:
                 self.client.play()
             self._refresh(force=True)
+    # End def
+
+    def toggle_pause(self):
+        """ Pause if playing, resume if paused, start if stopped """
+        self._refresh(force=True)
+        with self.lock:
+            if self._state == "play":
+                self.client.pause(1)
+            elif self._state == "pause":
+                self.client.pause(0)
+            else:
+                self.client.play()
+        self._refresh(force=True)
+    # End def
+
+    def skip(self):
+        """ Skip to the next song in the queue (does nothing if nothing is playing) """
+        with self.lock:
+            try:
+                self.client.next()
+            except CommandError:
+                pass
+        self._refresh(force=True)
     # End def
 
     def set_volume(self, pct):

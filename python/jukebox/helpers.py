@@ -37,3 +37,35 @@ def lookup_song(tag_map, uid):
         return None
     return tag_map.get(uid.upper())
 # End def
+
+LONG_PRESS_S = 2.0          # Hold this long to skip
+
+class PressClassifier():
+    """ Turns button samples into events.
+        "short" -> button released before LONG_PRESS_S (pause / resume)
+        "long"  -> button held for LONG_PRESS_S (skip); fires once, while still held
+    """
+    def __init__(self, long_press_s=LONG_PRESS_S):
+        self.long_press_s = long_press_s
+        self.pressed_at   = None
+        self.long_sent    = False
+    # End def
+
+    def update(self, is_pressed, now):
+        """ Call every loop with the current button state and time (seconds). Returns event or None. """
+        if is_pressed:
+            if self.pressed_at is None:
+                self.pressed_at = now
+                self.long_sent  = False
+            elif not self.long_sent and (now - self.pressed_at) >= self.long_press_s:
+                self.long_sent = True
+                return "long"
+            return None
+        if self.pressed_at is not None:
+            event = None if self.long_sent else "short"
+            self.pressed_at = None
+            self.long_sent  = False
+            return event
+        return None
+    # End def
+# End class
