@@ -62,5 +62,3 @@ class PressClassifier():
             self.long_sent  = False
             return event
         return None
-    # End def
-# End class
