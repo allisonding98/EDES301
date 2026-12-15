@@ -20,7 +20,7 @@ class LightShow(threading.Thread):
     PALETTE   = [(255, 0, 80), (0, 160, 255), (160, 0, 255), (255, 140, 0)]
     FADE_S    = 0.25       # Seconds for a flash to fade out
     TICK_S    = 0.01       # Loop period
-    LATENCY_S = 0.0        # Tune: positive = lights fire earlier (to cover audio latency)
+    LATENCY_S = 0.12       # Tune: positive = lights fire earlier (to cover audio latency)
     MAX_LATE  = 0.2        # Skip beats that are already this far in the past
 
     def __init__(self, strip, player):
@@ -31,13 +31,11 @@ class LightShow(threading.Thread):
         self._beats      = {}
         self._lock       = threading.Lock()
         self._stop_event = threading.Event()
-    # End def
 
     def set_track(self, song, beat_times):
         """ Register the beat times (seconds) for a song path """
         with self._lock:
             self._beats[song] = list(beat_times)
-    # End def
 
     def run(self):
         """ Thread body """
@@ -78,12 +76,10 @@ class LightShow(threading.Thread):
                     flash_t = None
 
             time.sleep(self.TICK_S)
-    # End def
 
     def stop(self):
         """ Ask the thread to finish """
         self._stop_event.set()
-    # End def
 
     def cleanup(self):
         """ Stop the thread and turn the LEDs off """

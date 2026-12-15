@@ -22,7 +22,6 @@ def _build_lut():
             bits = (bits << 3) | (0b110 if (value >> i) & 1 else 0b100)
         lut.append(bits.to_bytes(3, "big"))
     return lut
-# End def
 
 _LUT = _build_lut()
 
@@ -32,7 +31,6 @@ def encode_frame(pixels):
     for r, g, b in pixels:
         out += _LUT[g] + _LUT[r] + _LUT[b]
     return bytes(out)
-# End def
 
 class LEDStrip():
     """ WS2812B LED strip. Default: SPI0 (/dev/spidev0.0), data on P1_12 (MOSI) """
@@ -47,7 +45,6 @@ class LEDStrip():
         self.brightness = brightness       # Global scale 0.0-1.0 (keeps current draw down)
         self.pixels     = [(0, 0, 0)] * num_leds
         self._setup()
-    # End def
 
     def _setup(self):
         """ Open SPI and blank the strip """
@@ -57,31 +54,25 @@ class LEDStrip():
         self.spi.max_speed_hz = SPI_SPEED_HZ
         self.spi.mode = 0
         self.clear()
-    # End def
 
     def set_pixel(self, i, r, g, b):
         """ Set one pixel (takes effect on show()) """
         s = self.brightness
         self.pixels[i] = (int(r * s), int(g * s), int(b * s))
-    # End def
 
     def fill(self, r, g, b):
         """ Set every pixel to one color (takes effect on show()) """
         s = self.brightness
         self.pixels = [(int(r * s), int(g * s), int(b * s))] * self.num_leds
-    # End def
 
     def show(self):
         """ Send the pixel buffer to the strip """
         data = encode_frame(self.pixels) + bytes(RESET_BYTES)
         self.spi.xfer2(list(data))
-    # End def
 
     def clear(self):
         """ All LEDs off """
         self.pixels = [(0, 0, 0)] * self.num_leds
-        self.show()
-    # End def
 
     def cleanup(self):
         """ LEDs off, close SPI """
@@ -89,5 +80,3 @@ class LEDStrip():
             self.clear()
             self.spi.close()
             self.spi = None
-    # End def
-# End class

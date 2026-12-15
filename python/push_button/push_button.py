@@ -19,21 +19,16 @@ class PushButton():
         self.pin        = pin
         self.active_low = active_low
         self._setup()
-    # End def
 
     def _setup(self):
         """ Setup the hardware components. """
         GPIO.setup(self.pin, GPIO.IN)
-    # End def
 
     def is_pressed(self):
         """ True while the button is held down """
         value = GPIO.input(self.pin)
         return (value == 0) if self.active_low else (value == 1)
-    # End def
 
     def cleanup(self):
         """ Nothing to clean up """
         pass
-    # End def
-# End class

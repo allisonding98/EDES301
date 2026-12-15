@@ -31,24 +31,19 @@ class RFIDReader():
         self.spi_dev  = spi_dev
         self.speed_hz = speed_hz
         self._setup()
-    # End def
 
     # ---- low level register access ----
     def _write(self, reg, value):
         self.spi.xfer2([(reg << 1) & 0x7E, value])
-    # End def
 
     def _read(self, reg):
         return self.spi.xfer2([((reg << 1) & 0x7E) | 0x80, 0])[1]
-    # End def
 
     def _set_bits(self, reg, mask):
         self._write(reg, self._read(reg) | mask)
-    # End def
 
     def _clear_bits(self, reg, mask):
         self._write(reg, self._read(reg) & (~mask & 0xFF))
-    # End def
 
     def _setup(self):
         """ Open SPI, reset the chip, configure the timer, turn on the antenna. """
@@ -67,7 +62,6 @@ class RFIDReader():
         self._write(TX_ASK_REG, 0x40)         # 100 % ASK modulation
         self._write(MODE_REG, 0x3D)           # CRC preset 0x6363
         self._set_bits(TX_CONTROL_REG, 0x03)  # Antenna on
-    # End def
 
     def _transceive(self, data, tx_last_bits=0):
         """ Send bytes to the card; return list of bytes received, or None on failure/timeout """
@@ -96,14 +90,12 @@ class RFIDReader():
             return None
         n = self._read(FIFO_LEVEL_REG) or 1
         return [self._read(FIFO_DATA_REG) for _ in range(n)]
-    # End def
 
     def get_version(self):
         """ Chip version register. 0x91 or 0x92 means the RC522 is wired and talking.
             0x00 or 0xFF means no communication (check wiring / SPI pin setup).
         """
         return self._read(VERSION_REG)
-    # End def
 
     def read_uid(self):
         """ Look for a card.
@@ -122,7 +114,6 @@ class RFIDReader():
         if check != resp[4]:
             return None
         return "".join("%02X" % b for b in resp[:4])
-    # End def
 
     def cleanup(self):
         """ Antenna off, close SPI """
@@ -130,5 +121,3 @@ class RFIDReader():
             self._clear_bits(TX_CONTROL_REG, 0x03)
             self.spi.close()
             self.spi = None
-    # End def
-# End class
