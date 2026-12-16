@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-12-15T23:27:55-06:00"
+    "CreationDate": "2026-12-15T23:50:46-06:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -34,6 +34,7 @@
       "PadToPad": 0.25,
       "PadToTrack": 0.25,
       "TrackToTrack": 0.254,
+      "MinLineWidth": 0.254,
       "TrackToRegion": 0.5,
       "RegionToRegion": 0.5
     }
@@ -57,16 +58,6 @@
     {
       "Path": "etch_a_sketch-B_Cu.gbr",
       "FileFunction": "Copper,L4,Bot",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "etch_a_sketch-F_Paste.gbr",
-      "FileFunction": "SolderPaste,Top",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "etch_a_sketch-B_Paste.gbr",
-      "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {
