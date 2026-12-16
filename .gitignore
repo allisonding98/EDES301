@@ -9,3 +9,6 @@ __pycache__/
 *-backups/
 fp-info-cache
 ~$*
+.history/
+*.kicad_prl
+*.bak
