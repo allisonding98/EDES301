@@ -6026,7 +6026,7 @@
 				)
 			)
 		)
-		(property "Footprint" "etch_a_sketch: USB_A_Molex_67643_Horizontal"
+		(property "Footprint" "etch_a_sketch:USB_A_Molex_67643_Horizontal"
 			(at 151.13 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -9219,7 +9219,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "etch_a_sketch:ADAFRUIT_TFT_1770 symbol"
+		(property "Footprint" "etch_a_sketch:ADAFRUIT_TFT_1770"
 			(at 284.48 66.04 0)
 			(hide yes)
 			(show_name no)

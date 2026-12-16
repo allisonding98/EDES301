@@ -1,0 +1,26 @@
+Info: X scale constrained.
+Info: Y scale constrained.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-F_Cu.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-In1_Cu.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-In2_Cu.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-B_Cu.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-F_Paste.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-B_Paste.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-F_Silkscreen.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-B_Silkscreen.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-F_Mask.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-B_Mask.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-Edge_Cuts.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-F_Cu.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-In1_Cu.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-In2_Cu.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-B_Cu.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-F_Paste.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-B_Paste.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-F_Silkscreen.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-B_Silkscreen.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-F_Mask.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-B_Mask.pdf'.
+Plotted to '/Users/allisonding/Documents/GitHub/EDES301/project_02/hardware/etch_a_sketch-Edge_Cuts.pdf'.
+Info: Done.
+Info: Done.
