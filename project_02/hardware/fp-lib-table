@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "combo_lock") (type "KiCad") (uri "${KIPRJMOD}/combo_lock.pretty") (options "") (descr ""))
+	(lib (name "etch_a_sketch") (type "KiCad") (uri "${KIPRJMOD}/etch_a_sketch.pretty") (options "") (descr ""))
+)
